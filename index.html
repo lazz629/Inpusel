@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1e1f22">
+  <title>Inpusel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= ГЛАВНАЯ ================= -->
+  <main class="screen active" id="screen-home">
+    <h1 class="greeting anim-fade-up">Привет! Не забывай пить воду! 💧</h1>
+    
+    <!-- Сводка дня -->
+    <div class="daily-summary anim-fade-up delay-1" id="home-summary">
+      <div class="summary-item">
+        <span class="summary-icon">💧</span>
+        <span class="summary-text" id="sum-water">0 / 0 л</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon">😴</span>
+        <span class="summary-text" id="sum-sleep">— ч</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon">🏋️</span>
+        <span class="summary-text" id="sum-gym">0 / 0</span>
+      </div>
+    </div>
+
+    <p class="subtitle anim-fade-up delay-2">Вот твоё сегодняшнее расписание:</p>
+    <div class="list" id="home-list"></div>
+
+    <button class="btn-add anim-fade-up delay-3" data-add="home">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Добавить пункт
+    </button>
+  </main>
+
+  <!-- ================= ЗАЛ ================= -->
+  <main class="screen" id="screen-gym">
+    <h1 class="title anim-fade-up">Зал</h1>
+    
+    <div class="gym-progress anim-fade-up delay-1">
+      <div class="progress-info">
+        <span>Выполнено сегодня</span>
+        <span id="gym-progress-text">0 / 0</span>
+      </div>
+      <div class="progress"><div class="progress-bar" id="gym-bar" style="background: var(--ok)"></div></div>
+    </div>
+
+
+    <div class="list" id="gym-list"></div>
+
+    <button class="btn-add anim-fade-up delay-3" data-add="gym">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Добавить упражнение
+    </button>
+  </main>
+
+  <!-- ================= ВОДА ================= -->
+  <main class="screen" id="screen-water">
+    <h1 class="title anim-fade-up">Вода</h1>
+
+    <div class="norm-card anim-fade-up delay-1">
+      <div class="norm-label">Ваша дневная норма:</div>
+      <div class="norm-value" id="water-norm">— л</div>
+      <button class="btn-ghost" id="btn-calc-water">Рассчитать норму</button>
+    </div>
+
+    <!-- Быстрые кнопки -->
+    <div class="quick-add anim-fade-up delay-2">
+      <button class="quick-btn" data-quick-water="100">+100 мл</button>
+      <button class="quick-btn" data-quick-water="250">+250 мл</button>
+      <button class="quick-btn" data-quick-water="500">+500 мл</button>
+    </div>
+
+    <div class="progress-wrap anim-fade-up delay-3">
+      <div class="progress-info">
+        <span>Выпито сегодня</span>
+        <span><b id="water-drunk">0</b> / <b id="water-goal">0</b> мл</span>
+      </div>
+      <div class="progress"><div class="progress-bar" id="water-bar"></div></div>
+      <div class="water-hint" id="water-hint"></div>
+    </div>
+
+    <!-- График воды за неделю -->
+    <p class="subtitle anim-fade-up delay-4">Выпито за последние 7 дней:</p>
+    <div class="chart-wrap anim-fade-up delay-4" style="height: 160px;">
+      <canvas id="water-chart"></canvas>
+    </div>
+
+    <p class="subtitle anim-fade-up delay-4">Расписание воды:</p>
+    <div class="list" id="water-list"></div>
+
+    <button class="btn-add anim-fade-up delay-5" data-add="water">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Добавить приём воды
+    </button>
+  </main>
+
+  <!-- ================= СОН ================= -->
+  <main class="screen" id="screen-sleep">
+    <h1 class="title anim-fade-up">Сон</h1>
+
+    <div class="norm-card anim-fade-up delay-1">
+      <div class="norm-label">Ваша норма сна:</div>
+      <div class="norm-value" id="sleep-norm">— ч</div>
+      <button class="btn-ghost" id="btn-calc-sleep">Рассчитать норму</button>
+    </div>
+
+    <!-- Калькулятор пробуждения -->
+    <div class="sleep-calc-card anim-fade-up delay-2">
+      <div class="sleep-calc-title">Во сколько лечь, чтобы встать в:</div>
+      <div class="sleep-calc-row">
+        <input type="time" id="wake-time" value="07:00">
+        <button class="btn-ghost" id="btn-calc-wake">Посчитать</button>
+      </div>
+      <div class="sleep-calc-result" id="wake-result"></div>
+    </div>
+
+    <p class="subtitle anim-fade-up delay-3">Ваш график сна за последнюю неделю:</p>
+    <div class="chart-wrap anim-fade-up delay-3">
+      <canvas id="sleep-chart"></canvas>
+    </div>
+    
+    <div class="sleep-stats anim-fade-up delay-3">
+      <div class="sleep-stat-item">
+        <span class="sleep-stat-val" id="sleep-avg">0</span>
+        <span class="sleep-stat-lbl">Среднее</span>
+      </div>
+      <div class="sleep-stat-item">
+        <span class="sleep-stat-val" id="sleep-deficit">0</span>
+        <span class="sleep-stat-lbl">Дефицит</span>
+      </div>
+    </div>
+
+    <button class="btn-add anim-fade-up delay-4" data-add="sleep">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Добавить запись сна
+    </button>
+
+    <div class="list" id="sleep-list"></div>
+  </main>
+
+  <!-- ================= НАСТРОЙКИ ================= -->
+  <main class="screen" id="screen-settings">
+    <h1 class="title anim-fade-up">Настройки</h1>
+
+    <div class="settings-group anim-fade-up delay-1">
+      <div class="setting-row">
+        <span>Тёмная тема</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-theme" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <span>Уведомления</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-notif">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <span>Вибрация при действиях</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-vibe" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="settings-group anim-fade-up delay-2">
+      <button class="settings-btn" id="btn-export">Экспорт данных (JSON)</button>
+      <button class="settings-btn" id="btn-import">Импорт данных</button>
+      <button class="settings-btn danger" id="btn-reset">Сбросить все данные</button>
+    </div>
+
+    <p class="hint anim-fade-up delay-3">Уведомления работают только в браузерах с поддержкой Web Notifications и требуют разрешения.</p>
+  </main>
+
+  <!-- ================= НИЖНЕЕ МЕНЮ ================= -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-screen="home">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Главная</span>
+    </button>
+    <button class="nav-btn" data-screen="gym">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg>
+      <span>Зал</span>
+    </button>
+    <button class="nav-btn" data-screen="water">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
+      <span>Вода</span>
+    </button>
+    <button class="nav-btn" data-screen="sleep">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span>Сон</span>
+    </button>
+    <button class="nav-btn" data-screen="settings">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Настройки</span>
+    </button>
+  </nav>
+
+  <!-- ================= МОДАЛЬНОЕ ОКНО ================= -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <h2 class="modal-title" id="modal-title"></h2>
+      <form id="modal-form" class="modal-form"></form>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="modal-cancel">Отмена</button>
+        <button type="button" class="btn-save" id="modal-save">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
